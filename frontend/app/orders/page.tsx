@@ -1,0 +1,1 @@
+export default function Orders(){return <main className="container" style={{padding:'55px 24px'}}><p className="muted">CUSTOMER</p><h1>Your orders</h1><div className="card" style={{padding:28,marginTop:20}}>No orders yet. Your order history and tracking timeline will appear here.</div></main>}

@@ -1,0 +1,1 @@
+export default function Checkout(){return <main className="container" style={{padding:'55px 24px'}}><p className="muted">CHECKOUT</p><h1>Secure checkout</h1><div className="card" style={{padding:28,marginTop:20}}>Address, delivery, coupons, server-side total calculation and Razorpay payment integration are structured for this flow.</div></main>}

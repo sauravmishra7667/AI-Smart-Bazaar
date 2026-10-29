@@ -1,0 +1,1 @@
+export default function Cart(){return <main className="container" style={{padding:'55px 24px'}}><p className="muted">SHOPPING CART</p><h1>Your cart</h1><div className="card" style={{padding:28,marginTop:20}}>Your cart is ready for products. Add items from the marketplace to continue.</div></main>}
