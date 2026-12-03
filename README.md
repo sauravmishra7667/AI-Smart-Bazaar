@@ -46,7 +46,12 @@ uvicorn app.main:app --reload
 Copy `.env.example` to `.env`. AI and payment integrations are provider-ready and safely fall back to demo behavior when keys are missing.
 
 ## Demo accounts
-The seed script can create demo accounts when database support is enabled. For development, the UI also has demo-mode navigation so the complete interface can be explored without credentials.
+Use these public demo credentials on the sign-in page:
+
+- Email: `demo@smartbazaar.test`
+- Password: `BazaarDemo123!`
+
+They are intentionally public and for local testing only. The demo token does not protect other routes and must not be used for production authentication.
 
 ## Architecture
 ```text

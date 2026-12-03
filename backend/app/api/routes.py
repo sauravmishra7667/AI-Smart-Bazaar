@@ -1,3 +1,4 @@
+import secrets
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -6,9 +7,12 @@ from ..services.ai_service import shopping_answer
 
 router = APIRouter()
 
+DEMO_LOGIN_EMAIL = "demo@smartbazaar.test"
+DEMO_LOGIN_PASSWORD = "BazaarDemo123!"
+
 class Login(BaseModel):
-    email: str
-    password: str
+    email: str = Field(min_length=1, max_length=254)
+    password: str = Field(min_length=1, max_length=128)
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
@@ -42,7 +46,13 @@ def product(product_id: int):
 
 @router.post("/auth/login")
 def login(data: Login):
-    # Demo authentication endpoint. Replace with database-backed JWT in production.
+    email = data.email.strip().casefold().encode("utf-8")
+    expected_email = DEMO_LOGIN_EMAIL.encode("utf-8")
+    password = data.password.encode("utf-8")
+    expected_password = DEMO_LOGIN_PASSWORD.encode("utf-8")
+    if not secrets.compare_digest(email, expected_email) or not secrets.compare_digest(password, expected_password):
+        raise HTTPException(status_code=401, detail="Invalid demo email or password.")
+
     return {"access_token": "demo-token", "token_type": "bearer", "role": "customer", "email": data.email}
 
 @router.post("/ai/chat")
