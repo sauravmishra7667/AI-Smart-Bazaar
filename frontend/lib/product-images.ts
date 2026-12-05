@@ -7,6 +7,9 @@ const categoryImages: Record<string, string> = {
   electronics: '/product-images/electronics.jpg',
 };
 
-export function getProductImage(category: string): string {
+export function getProductImage(category: string, productId?: number): string {
+  if (productId && productId >= 1 && productId <= 42) {
+    return `/product-images/products/${productId}.jpg`;
+  }
   return categoryImages[category.toLowerCase()] ?? categoryImages.electronics;
 }

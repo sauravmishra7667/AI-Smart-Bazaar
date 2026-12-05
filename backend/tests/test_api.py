@@ -9,6 +9,14 @@ def test_products():
     data = client.get('/api/products').json()
     assert data['total'] >= 1
 
+def test_seven_products_in_each_category():
+    data = client.get('/api/products').json()
+    counts = {}
+    for product in data['items']:
+        counts[product['category']] = counts.get(product['category'], 0) + 1
+    assert counts
+    assert all(count == 7 for count in counts.values())
+
 def test_ai():
     data = client.post('/api/ai/chat', json={'message':'laptop under ₹60000'}).json()
     assert 'products' in data

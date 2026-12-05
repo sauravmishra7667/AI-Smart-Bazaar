@@ -130,7 +130,7 @@ export default function AI() {
                     <Link href={`/products/${product.id}`} className="card" key={product.id} style={{ overflow: 'hidden' }}>
                       <div style={{ height: 150, position: 'relative', background: '#eef2f2' }}>
                         <Image
-                          src={getProductImage(product.category)}
+                          src={getProductImage(product.category,product.id)}
                           alt={`${product.category} product`}
                           fill
                           sizes="(max-width: 640px) 100vw, 33vw"

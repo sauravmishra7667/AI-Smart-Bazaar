@@ -54,7 +54,7 @@ export default function Product(){
   return <main className="container" style={{padding:'55px 24px'}}>
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:40}}>
       <div className="card" style={{height:480,position:'relative',overflow:'hidden',background:'#eef2f2'}}>
-        <Image src={getProductImage(product.category)} alt={`${product.category} product`} fill sizes="(max-width: 768px) 100vw, 50vw" style={{objectFit:'cover'}} priority />
+        <Image src={getProductImage(product.category,product.id)} alt={`${product.category} product`} fill sizes="(max-width: 768px) 100vw, 50vw" style={{objectFit:'cover'}} priority />
       </div>
       <div>
         <p className="muted">{product.category} · {product.brand}</p>

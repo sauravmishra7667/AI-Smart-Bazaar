@@ -50,7 +50,7 @@ export default function Cart(){
           <div style={{display:'grid',gap:16}}>
             {items.map(item=><article className="card" key={item.id} style={{display:'flex',gap:18,padding:18,alignItems:'center'}}>
               <div style={{width:120,height:100,position:'relative',flexShrink:0,overflow:'hidden',borderRadius:10,background:'#eef2f2'}}>
-                <Image src={getProductImage(item.category)} alt={`${item.category} product`} fill sizes="120px" style={{objectFit:'cover'}} />
+                <Image src={getProductImage(item.category,item.id)} alt={`${item.category} product`} fill sizes="120px" style={{objectFit:'cover'}} />
               </div>
               <div style={{flex:1}}>
                 <p className="muted" style={{fontSize:12,margin:'0 0 6px'}}>{item.category} · {item.brand}</p>
